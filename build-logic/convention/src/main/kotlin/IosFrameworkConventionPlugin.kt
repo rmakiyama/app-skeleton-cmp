@@ -1,3 +1,4 @@
+import com.rmakiyama.skeleton.getDefaultNamespace
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -14,6 +15,7 @@ class IosFrameworkConventionPlugin : Plugin<Project> {
                     iosTarget.binaries.framework {
                         baseName = "Shared"
                         isStatic = true
+                        binaryOption("bundleId", getDefaultNamespace(project))
                     }
                 }
             }
