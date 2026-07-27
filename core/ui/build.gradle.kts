@@ -8,8 +8,6 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.designsystem)
-        }
-        androidMain.dependencies {
             implementation(libs.compose.ui)
             implementation(libs.compose.material3)
         }

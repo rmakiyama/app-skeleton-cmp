@@ -20,11 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import com.rmakiyama.skeleton.designsystem.component.SkeletonAppBar
 import com.rmakiyama.skeleton.designsystem.theme.SkeletonTheme
 import com.rmakiyama.skeleton.domain.Item
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun HomeScreen(
@@ -46,7 +46,7 @@ private fun HomeScreen(
 ) {
     Scaffold(
         topBar = {
-            SkeletonAppBar(title = stringResource(R.string.home_title))
+            SkeletonAppBar(title = stringResource(Res.string.home_title))
         },
         modifier = modifier,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
