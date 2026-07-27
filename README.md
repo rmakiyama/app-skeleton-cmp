@@ -1,6 +1,6 @@
 # App Skeleton
 
-A template repository for mobile apps built with Kotlin Multiplatform.
+A template repository for mobile apps built with Kotlin Multiplatform and Compose Multiplatform.
 
 ## Setup
 
@@ -11,25 +11,28 @@ A template repository for mobile apps built with Kotlin Multiplatform.
    ./setup.sh --app-name "YourApp" --package "com.example.yourapp"
    ```
 4. Open in Android Studio and sync Gradle
-5. Run `app-android` configuration
+5. Run `app-android` configuration (Android) or open `app-ios/app-ios.xcodeproj` in Xcode (iOS)
 
 ## Architecture
 
-Clean Architecture with a multi-module structure.
+Clean Architecture with a multi-module structure. The UI is shared across
+Android and iOS with Compose Multiplatform: `shared` hosts the app-level
+Compose entry points (`App`, NavGraph, DI) and exposes the iOS framework.
 
 ```mermaid
 graph TD
     app-android --> shared
-    app-android --> core:ui
-    app-android --> core:navigation
-    app-android --> feature:home
-    app-android --> domain
-    app-android --> data
-    app-android --> usecase
+    app-ios --> shared
+
+    shared --> feature:home
+    shared --> core:ui
+    shared --> core:navigation
+    shared --> usecase
+    shared --> domain
+    shared --> data
 
     feature:home --> core:ui
     feature:home --> core:navigation
-    feature:home --> shared
     feature:home --> usecase
     feature:home --> domain
 
@@ -41,6 +44,7 @@ graph TD
     model
 
     style app-android fill:#4CAF50,color:#fff
+    style shared fill:#607D8B,color:#fff
     style domain fill:#FF9800,color:#fff
     style data fill:#2196F3,color:#fff
     style usecase fill:#9C27B0,color:#fff
@@ -50,16 +54,18 @@ graph TD
 
 ## Tech Stacks
 
-- Android
-    - Jetpack Compose
+- UI (shared across Android / iOS)
+    - Compose Multiplatform
     - Material 3
     - Navigation3
     - Edge-to-Edge
-    - Metro (compile-time DI)
+- Android
+    - Jetpack Compose host (`app-android`)
 - iOS
-    - SwiftUI
+    - SwiftUI host with `ComposeUIViewController` (`app-ios`)
     - Shared framework (static)
 - Kotlin Multiplatform
+    - Metro (compile-time DI)
     - Coroutines
     - SQLDelight
     - Kermit

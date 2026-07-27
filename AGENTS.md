@@ -1,19 +1,23 @@
 # AGENTS.md
 
-Kotlin Multiplatform mobile app.
+Kotlin Multiplatform mobile app with Compose Multiplatform UI (Android / iOS).
 
 ## Build
 
 ```bash
-./gradlew assembleDebug          # Android build
-./gradlew testDebugUnitTest      # Run tests
+./gradlew assembleDebug                                # Android build
+./gradlew testDebugUnitTest                            # Run tests
+./gradlew :shared:linkDebugFrameworkIosSimulatorArm64  # iOS framework build
 ```
+
+iOS app: build `app-ios/app-ios.xcodeproj` with Xcode (the build phase compiles the Shared framework via Gradle).
 
 - Java 21 (Temurin). Version managed via `mise.toml`
 - CI enforces `warningsAsErrors=true` — compiler warnings are build failures
 
 ## Conventions
 
+- UI code lives in `commonMain` (Compose Multiplatform). Use `expect`/`actual` only for platform-specific pieces
 - Namespace is auto-derived from the module path (`NamespaceUtils.kt`). Never set it manually
 - Test dependencies (kotlin-test, coroutines-test, turbine, kotest) are added automatically by Convention Plugins. Do not declare them in modules
 - When adding new code, follow the patterns in existing modules of the same kind
@@ -24,4 +28,4 @@ Kotlin Multiplatform mobile app.
 2. Add `include(":feature:<name>")` to `settings.gradle.kts`
 3. Add a Route to `:core:navigation`
 4. Expose a navigation entry extension function from the feature module
-5. Register the entry in the NavGraph in `app-android`
+5. Register the entry in the NavGraph in `:shared`
