@@ -1,17 +1,20 @@
 import SwiftUI
+import Shared
+
+struct ComposeView: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController {
+        MainViewControllerKt.MainViewController()
+    }
+
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+}
 
 @main
 struct iOSApp: App {
-    
-    private let module: CoreModule = CoreModule.shared
-    
-	var body: some Scene {
-		WindowGroup {
-            HomeView(
-                viewModel: HomeViewModel(
-                    getItemList: module.provideGetItemList()
-                )
-            )
-		}
-	}
+    var body: some Scene {
+        WindowGroup {
+            ComposeView()
+                .ignoresSafeArea()
+        }
+    }
 }

@@ -10,9 +10,6 @@
 		058557BB273AAA24004C7B11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557BA273AAA24004C7B11 /* Assets.xcassets */; };
 		058557D9273AAEEB004C7B11 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */; };
 		2152FB042600AC8F00CF470E /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2152FB032600AC8F00CF470E /* iOSApp.swift */; };
-		4554D001292FA6CC008265F2 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4554D000292FA6CC008265F2 /* HomeViewModel.swift */; };
-		4554D005292FA792008265F2 /* CoreModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4554D004292FA792008265F2 /* CoreModule.swift */; };
-		4554D007292FABC8008265F2 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4554D006292FABC8008265F2 /* HomeView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -32,9 +29,6 @@
 		058557BA273AAA24004C7B11 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		2152FB032600AC8F00CF470E /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
-		4554D000292FA6CC008265F2 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
-		4554D004292FA792008265F2 /* CoreModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreModule.swift; sourceTree = "<group>"; };
-		4554D006292FABC8008265F2 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		7555FF7B242A565900829871 /* app-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "app-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7555FF8C242A565B00829871 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -58,31 +52,6 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		4554CFFE292FA69E008265F2 /* Feature */ = {
-			isa = PBXGroup;
-			children = (
-				4554CFFF292FA6BD008265F2 /* Home */,
-			);
-			path = Feature;
-			sourceTree = "<group>";
-		};
-		4554CFFF292FA6BD008265F2 /* Home */ = {
-			isa = PBXGroup;
-			children = (
-				4554D000292FA6CC008265F2 /* HomeViewModel.swift */,
-				4554D006292FABC8008265F2 /* HomeView.swift */,
-			);
-			path = Home;
-			sourceTree = "<group>";
-		};
-		4554D002292FA77D008265F2 /* Di */ = {
-			isa = PBXGroup;
-			children = (
-				4554D004292FA792008265F2 /* CoreModule.swift */,
-			);
-			path = Di;
-			sourceTree = "<group>";
-		};
 		7555FF72242A565900829871 = {
 			isa = PBXGroup;
 			children = (
@@ -103,8 +72,6 @@
 		7555FF7D242A565900829871 /* app-ios */ = {
 			isa = PBXGroup;
 			children = (
-				4554D002292FA77D008265F2 /* Di */,
-				4554CFFE292FA69E008265F2 /* Feature */,
 				058557BA273AAA24004C7B11 /* Assets.xcassets */,
 				7555FF8C242A565B00829871 /* Info.plist */,
 				2152FB032600AC8F00CF470E /* iOSApp.swift */,
@@ -203,7 +170,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/..\"\n./gradlew :core:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "cd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -213,9 +180,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				2152FB042600AC8F00CF470E /* iOSApp.swift in Sources */,
-				4554D001292FA6CC008265F2 /* HomeViewModel.swift in Sources */,
-				4554D005292FA792008265F2 /* CoreModule.swift in Sources */,
-				4554D007292FABC8008265F2 /* HomeView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -345,7 +309,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"app-ios/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../core/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				INFOPLIST_FILE = "app-ios/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -354,7 +318,8 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-framework",
-					core,
+					Shared,
+					"-lsqlite3",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rmakiyama.skeleton;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -370,7 +335,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"app-ios/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../core/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				INFOPLIST_FILE = "app-ios/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -379,7 +344,8 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-framework",
-					core,
+					Shared,
+					"-lsqlite3",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rmakiyama.skeleton;
 				PRODUCT_NAME = "$(TARGET_NAME)";
