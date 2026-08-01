@@ -1,6 +1,9 @@
-# App Skeleton
+# App Skeleton CMP
 
 A template repository for mobile apps built with Kotlin Multiplatform and Compose Multiplatform.
+
+For a variant that keeps the UI native on each platform (Jetpack Compose on Android, SwiftUI on
+iOS), see [app-skeleton](https://github.com/rmakiyama/app-skeleton).
 
 ## Setup
 
