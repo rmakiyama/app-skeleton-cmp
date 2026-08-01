@@ -1,4 +1,4 @@
-rootProject.name = "app-skeleton"
+rootProject.name = "app-skeleton-cmp"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

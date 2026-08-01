@@ -19,7 +19,7 @@ set -euo pipefail
 OLD_PACKAGE="com.rmakiyama.skeleton"
 OLD_PACKAGE_PATH="com/rmakiyama/skeleton"
 OLD_APP_NAME="Skeleton"
-OLD_PROJECT_NAME="app-skeleton"
+OLD_PROJECT_NAME="app-skeleton-cmp"
 
 APP_NAME=""
 PACKAGE=""
