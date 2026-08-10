@@ -43,6 +43,7 @@ class FeatureConventionPlugin : Plugin<Project> {
 
                         implementation(libs.findLibrary("androidx-navigation3-runtime").get())
                         implementation(libs.findLibrary("androidx-lifecycle-viewmodelCompose").get())
+                        implementation(libs.findLibrary("androidx-lifecycle-runtimeCompose").get())
 
                         implementation(libs.findLibrary("metro-runtime").get())
                         implementation(libs.findLibrary("metro-runtime-compose").get())
