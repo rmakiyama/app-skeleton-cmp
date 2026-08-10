@@ -13,7 +13,7 @@ Kotlin Multiplatform mobile app with Compose Multiplatform UI (Android / iOS).
 iOS app: build `app-ios/app-ios.xcodeproj` with Xcode (the build phase compiles the Shared framework via Gradle).
 
 - Java 21 (Temurin). Version managed via `mise.toml`
-- CI enforces `warningsAsErrors=true` — compiler warnings are build failures
+- CI enforces `warningsAsErrors=true` — compiler warnings are build failures. Reproduce locally with `-PwarningsAsErrors=true`
 
 ## Conventions
 

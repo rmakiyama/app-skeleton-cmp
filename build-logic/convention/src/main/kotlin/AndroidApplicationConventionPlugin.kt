@@ -1,10 +1,13 @@
 import com.android.build.api.dsl.ApplicationExtension
 import com.rmakiyama.skeleton.getDefaultNamespace
 import com.rmakiyama.skeleton.libs
+import com.rmakiyama.skeleton.warningsAsErrors
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.withType
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -35,6 +38,12 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     getByName("release") {
                         isMinifyEnabled = false
                     }
+                }
+            }
+
+            tasks.withType<KotlinCompilationTask<*>>().configureEach {
+                compilerOptions {
+                    allWarningsAsErrors.set(warningsAsErrors)
                 }
             }
         }
