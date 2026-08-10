@@ -26,6 +26,9 @@ class KotlinMultiplatformConventionPlugin : Plugin<Project> {
                     compileSdk = libs.findVersion("android-compileSdk").get().toString().toInt()
                     minSdk = libs.findVersion("android-minSdk").get().toString().toInt()
 
+                    // Without this, commonTest sources are silently never compiled or run.
+                    withHostTest {}
+
                     compilerOptions {
                         jvmTarget.set(JvmTarget.JVM_11)
                     }

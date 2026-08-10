@@ -6,7 +6,7 @@ Kotlin Multiplatform mobile app with Compose Multiplatform UI (Android / iOS).
 
 ```bash
 ./gradlew assembleDebug                                # Android build
-./gradlew testDebugUnitTest                            # Run tests
+./gradlew testDebugUnitTest testAndroidHostTest        # Run tests (KMP modules use testAndroidHostTest)
 ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64  # iOS framework build
 ```
 
