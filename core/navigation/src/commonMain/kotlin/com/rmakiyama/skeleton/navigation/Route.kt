@@ -11,13 +11,18 @@ import kotlinx.serialization.modules.subclass
 data object HomeRoute : NavKey
 
 /**
- * Registers every [NavKey] subtype so the back stack survives process death.
- * Every new Route must be added here.
+ * Every Route must be registered here, otherwise saving the back stack fails at runtime with
+ * `SerializationException: Serializer for subclass '<Route>' is not found`.
+ *
+ * The registration cannot be derived automatically: kotlinx.serialization resolves polymorphic
+ * subtypes from the runtime type, and only does so without registration when the base type is a
+ * sealed `@Serializable` one — which `NavKey` is not. The reflection-based alternative that skips
+ * registration is Android-only and unusable in commonMain.
  */
 val NavKeyConfiguration: SavedStateConfiguration = SavedStateConfiguration {
     serializersModule = SerializersModule {
         polymorphic(NavKey::class) {
-            subclass(HomeRoute::class)
+            subclass(HomeRoute::class, HomeRoute.serializer())
         }
     }
 }
